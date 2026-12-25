@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="一场可以亲手点燃的跨年烟花：轻触夜空放一束烟花，把新年祝福写进由发光粒子组成的星河里。">
+  <title>跨年烟花 · 把心愿放上夜空</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050609'/%3E%3Cpath d='M32 9l4.8 15.7L52 32l-15.2 7.3L32 55l-4.8-15.7L12 32l15.2-7.3z' fill='%23ffd992'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%23fff8e9'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/ny-serif.woff2?v=7" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=35">
+</head>
+<body>
+  <div class="viewport" id="viewport">
+    <div class="stage" id="stage">
+      <canvas class="fx-canvas" id="fireworks" aria-hidden="true"></canvas>
+
+      <div class="ui" id="ui">
+        <header class="topbar">
+          <div class="top-mark" aria-label="跨年之夜，2026 到 2027">
+            <span class="top-star" aria-hidden="true">✦</span>
+            <span class="top-label">跨年之夜</span>
+            <span class="top-rule" aria-hidden="true"></span>
+            <span class="top-years">2026 <span class="top-arrow" aria-hidden="true">→</span> 2027</span>
+          </div>
+          <div class="record-chip" id="recordChip" hidden>
+            <span class="rc-dot" aria-hidden="true"></span>
+            <span>录制中</span>
+            <span class="rc-time" id="recordTime">00:00</span>
+          </div>
+          <div class="top-controls">
+            <button type="button" class="icon-btn record-btn" id="recordBtn" aria-label="录制烟花视频" aria-pressed="false" title="录制烟花视频（R）">
+              <svg class="icon-on record-dot" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="5.4" fill="currentColor"/>
+              </svg>
+              <svg class="icon-off record-stop" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="7.2" y="7.2" width="9.6" height="9.6" rx="2" fill="currentColor"/>
+              </svg>
+            </button>
+            <button type="button" class="icon-btn" id="soundBtn" aria-label="声音" aria-pressed="true" title="静音">
+              <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 9.5v5h3.4l4.3 3.4V6.1L7.4 9.5H4z"/>
+                <path d="M15.2 9.1a4.1 4.1 0 0 1 0 5.8"/>
+                <path d="M17.8 6.8a7.6 7.6 0 0 1 0 10.4"/>
+              </svg>
+              <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 9.5v5h3.4l4.3 3.4V6.1L7.4 9.5H4z"/>
+                <path d="M15.4 9.5l5 5M20.4 9.5l-5 5"/>
+              </svg>
+            </button>
+            <button type="button" class="icon-btn" id="fullBtn" aria-label="全屏播放" aria-pressed="false" title="全屏播放">
+              <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 4H5.5A1.5 1.5 0 0 0 4 5.5V9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15M15 20h3.5a1.5 1.5 0 0 0 1.5-1.5V15"/>
+              </svg>
+              <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 4v3.5A1.5 1.5 0 0 1 7.5 9H4M15 4v3.5A1.5 1.5 0 0 0 16.5 9H20M9 20v-3.5A1.5 1.5 0 0 0 7.5 15H4M15 20v-3.5a1.5 1.5 0 0 1 1.5-1.5H20"/>
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <main class="hero">
+          <p class="kicker"><span>今夜</span><i aria-hidden="true"></i><span>让祝福发光</span></p>
+          <h1>
+            <span class="h1-line">把心愿，</span>
+            <span class="h1-line h1-accent">放上夜空</span>
+          </h1>
+          <p class="lede">点亮一束烟花，把祝福写进新年的夜空。</p>
+
+          <div class="actions" id="actions" role="group" aria-label="跨年烟花操作">
+            <button type="button" class="btn btn-primary gesture-toggle" id="gestureBtn" title="打开摄像头，比 OK 手势开始跨年">
+              <svg class="icon-ok-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="8.2" cy="11.4" r="3"/>
+                <path d="M11.3 10.4V5.9a1.2 1.2 0 0 1 2.4 0v4.9"/>
+                <path d="M13.7 10.1V4.9a1.2 1.2 0 0 1 2.4 0v5.5"/>
+                <path d="M16.1 10.6V6.3a1.2 1.2 0 0 1 2.4 0v5.8c0 2.7-1.7 4.7-4.4 4.7h-1.7c-1.5 0-2.7-.6-3.7-1.8l-2.4-2.9"/>
+              </svg>
+              <span class="cta-label"><span class="cta-bi">比</span><span class="cta-ok">OK</span><span class="cta-after">开始跨年</span></span>
+            </button>
+            <button type="button" class="btn btn-primary start-btn" id="startBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3.5l1.8 5.1 5.2 1.9-5.2 1.9L12 17.5l-1.8-5.1L5 10.5l5.2-1.9L12 3.5z"/>
+                <path d="M18.6 15.6l.6 1.8 1.8.6-1.8.6-.6 1.8-.6-1.8-1.8-.6 1.8-.6.6-1.8z" fill="currentColor" stroke="none"/>
+              </svg>
+              <span>开始跨年</span>
+            </button>
+            <button type="button" class="btn btn-ghost" id="replayBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 11a8 8 0 1 0-2.2 6.1"/>
+                <path d="M20 4.5V11h-6.5"/>
+              </svg>
+              <span>再放一次</span>
+            </button>
+            <button type="button" class="btn btn-ghost" id="wishBtn" aria-haspopup="dialog" aria-controls="wishLayer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19.8 4.2c-7.3 1-11.9 4.7-13 10.2-.2 1.2-.6 2.7-2 4.2 1.4-.1 2.8-.6 4-1.4"/>
+                <path d="M8.8 14.2c2.4-.2 4.7-1.3 6.5-3.1 1-1 1.7-2.2 2.3-3.8"/>
+                <path d="M17.2 15.2l.6 1.8 1.8.6-1.8.6-.6 1.8-.6-1.8-1.8-.6 1.8-.6.6-1.8z" fill="currentColor" stroke="none"/>
+              </svg>
+              <span>输入祝福</span>
+            </button>
+          </div>
+
+          <p class="hint"><span class="hint-glyph" aria-hidden="true">✦</span><span>轻触夜空任意位置，让烟花在指尖绽放</span></p>
+        </main>
+      </div>
+
+      <video class="gesture-video" id="gestureVideo" playsinline muted aria-hidden="true"></video>
+
+      <div class="gesture-hud" id="gestureHud" hidden>
+        <div class="gh-head">
+          <div class="gh-title">
+            <span class="gh-live-dot" aria-hidden="true"></span>
+            <span>手势互动</span>
+            <span class="gh-status" id="gestureStatus">正在启动</span>
+          </div>
+          <div class="gh-head-btns">
+            <button type="button" class="icon-btn gh-collapse" id="gestureCollapse" aria-label="折叠手势面板" aria-expanded="true" title="折叠 / 展开手势面板">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 14.5l6-6 6 6"/>
+              </svg>
+            </button>
+            <button type="button" class="icon-btn gh-close" id="gestureClose" aria-label="关闭手势互动" title="关闭手势互动">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="gh-view" id="gestureView">
+          <canvas id="gestureCamPreview" class="gh-cam" aria-hidden="true"></canvas>
+          <canvas id="gestureCanvas" aria-hidden="true"></canvas>
+          <div class="gh-empty" id="gestureEmpty">把手放进画面</div>
+          <div class="gh-now" id="gestureNow">等待手势</div>
+          <div class="gh-fps"><span id="gestureFps">—</span> FPS</div>
+        </div>
+        <div class="gh-tools" id="gestureTools">
+          <button type="button" class="gh-tool" id="gesturePreviewBtn" aria-pressed="false" title="显示 / 隐藏摄像头小窗（仅本机，不上传）">小窗</button>
+          <button type="button" class="gh-tool" id="gestureFlipBtn" title="切换前后摄像头" hidden>换镜头</button>
+          <button type="button" class="gh-tool" id="gestureQualityBtn" title="切换画质档位：自动 / 流畅 / 高清">画质·自动</button>
+        </div>
+        <div class="gh-legend">
+          <span><b>张开</b> 粒子爆开</span>
+          <span><b>握拳</b> 引力聚拢</span>
+          <span><b>食指</b> 星尘跟随</span>
+          <span><b>双指</b> 切换色彩</span>
+          <span><b>OK</b> 开始跨年</span>
+        </div>
+        <div class="gh-foot">
+          <span><i class="gh-private-dot" aria-hidden="true"></i>仅在本机分析 · 不上传</span>
+          <button type="button" class="gh-palette" id="gesturePalette" title="点击切换烟花主色">调色：随机</button>
+        </div>
+      </div>
+
+      <div class="gesture-coach" id="gestureCoach" role="status" hidden>
+        <div class="gc-hand" aria-hidden="true">
+          <svg class="gc-open-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8.1 15.6V8.3a1.2 1.2 0 0 1 2.4 0v4.1V5.3a1.2 1.2 0 0 1 2.4 0v6.9-4.4a1.2 1.2 0 0 1 2.4 0v5.1-2.8a1.2 1.2 0 0 1 2.4 0v5.2c0 2.4-1.7 4-4.3 4h-1.2c-1.6 0-2.8-.7-3.8-2l-2.3-3.3a1.2 1.2 0 0 1 1.9-1.5l1.1 1.1"/>
+          </svg>
+          <span class="gc-ok-mark">OK</span>
+        </div>
+        <div class="gc-copy">
+          <strong id="gestureCoachTitle">把手举到画面中央</strong>
+          <span id="gestureCoachText">把手放进画面里，等镜头认出它；接着会告诉你怎么开始跨年 ✦</span>
+        </div>
+      </div>
+
+      <div class="gesture-cursors" id="gestureCursors" aria-hidden="true">
+        <div class="gesture-cursor" id="gestureCursor0"></div>
+        <div class="gesture-cursor" id="gestureCursor1"></div>
+      </div>
+      <div class="gesture-bursts" id="gestureBursts" aria-hidden="true"></div>
+      <div class="gesture-loader" id="gestureLoader" hidden>
+        <div class="gl-card" role="status" aria-live="polite">
+          <p class="gl-kicker">手势互动 · 首次准备</p>
+          <h2 id="gestureLoaderTitle">正在准备手势模型</h2>
+          <div class="gl-meter" aria-hidden="true"><span class="gl-fill" id="gestureLoaderFill"></span></div>
+          <div class="gl-pct" id="gestureLoaderPct">0%</div>
+          <p class="gl-sub" id="gestureLoaderSub">正在加载手势资源，首次约需几秒，会自动选择最快的下载源…</p>
+          <p class="gl-hint">下载完成后 → 举起手 → 比出 OK，就能开启跨年 ✦</p>
+        </div>
+      </div>
+      <div class="gesture-tip" id="gestureTip" role="status" hidden></div>
+
+      <div class="gesture-notice" id="gestureNotice" hidden>
+        <div class="gn-backdrop" data-close-notice></div>
+        <section class="gn-card" role="dialog" aria-modal="true" aria-labelledby="gestureNoticeTitle" aria-describedby="gestureNoticeMessage">
+          <p class="gn-kicker" id="gestureNoticeKicker">手势互动</p>
+          <h2 id="gestureNoticeTitle">用双手，点亮夜空</h2>
+          <p class="gn-message" id="gestureNoticeMessage"></p>
+          <div class="gn-actions">
+            <button type="button" class="btn btn-primary" id="gestureNoticePrimary">开启摄像头</button>
+            <button type="button" class="btn btn-ghost" id="gestureNoticeSecondary">先不用</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="wish-layer" id="wishLayer" hidden>
+        <div class="wish-backdrop" data-close-wish></div>
+        <section class="wish-card" role="dialog" aria-modal="true" aria-labelledby="wishTitle" aria-describedby="wishDesc">
+          <button type="button" class="icon-btn wish-close" id="wishClose" aria-label="关闭">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18"/>
+            </svg>
+          </button>
+          <p class="wish-kicker">写下心愿</p>
+          <h2 id="wishTitle">把祝福写进夜空</h2>
+          <p class="wish-desc" id="wishDesc">写下一句话，让发光粒子把它送上夜空。</p>
+          <form id="wishForm" novalidate>
+            <label class="sr-only" for="wishInput">你的新年祝福</label>
+            <div class="wish-field" id="wishField">
+              <input id="wishInput" name="wish" type="text" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="写下你的新年祝福…" aria-describedby="wishCount wishError">
+              <span class="wish-count" id="wishCount" aria-live="polite">0 / 24</span>
+            </div>
+            <p class="wish-error" id="wishError" role="alert" hidden></p>
+            <div class="wish-actions">
+              <button type="submit" class="btn btn-primary" id="wishSubmit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3.5l1.8 5.1 5.2 1.9-5.2 1.9L12 17.5l-1.8-5.1L5 10.5l5.2-1.9L12 3.5z"/>
+                </svg>
+                <span>点亮祝福</span>
+              </button>
+              <button type="button" class="btn btn-ghost" id="wishCancel">取消</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <p style="position:fixed;inset:0;margin:0;display:grid;place-items:center;background:#000;color:#ffe6b5;font-family:serif;z-index:99;">请启用 JavaScript 后点燃这场跨年烟花。</p>
+  </noscript>
+
+  <script src="js/audio.js?v=32" defer></script>
+  <script src="js/engine.js?v=32" defer></script>
+  <script src="js/gesture.js?v=32" defer></script>
+  <script src="js/app.js?v=34" defer></script>
+</body>
+</html>
